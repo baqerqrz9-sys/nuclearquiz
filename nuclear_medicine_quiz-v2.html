@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كويز الفيزياء الطبية النووية — 13 محاضرة</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Tajawal", "Cairo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      margin: 0 0 4px;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      border: 1px solid var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .grid-lectures {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .grid-bundles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+    }
+
+    .choice-btn .title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .choice-btn .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .options-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .options-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .options-row {
+        grid-template-columns: 1fr;
+      }
+      .options-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.86rem;
+    }
+
+    /* Quiz screen */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-info {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid rgba(79, 70, 229, 0.25);
+      min-width: 90px;
+      justify-content: center;
+      direction: ltr;
+    }
+
+    .timer-pill.warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .timer-pill.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+      border-radius: 999px;
+    }
+
+    .q-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 18px;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.55;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      direction: ltr;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.is-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d !important;
+    }
+
+    .opt-btn.is-correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.is-wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d !important;
+    }
+
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .status-note {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .status-note.ok {
+      display: block;
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .status-note.err {
+      display: block;
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Results screen */
+    .result-hero {
+      text-align: center;
+      padding: 10px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .score-circle {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border: 6px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .score-circle .pct {
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    .score-circle .frac {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .wrong-item {
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .wrong-item .wq {
+      font-weight: 700;
+      color: #0f172a;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .wrong-item .wans {
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .wrong-item .wans.yours { color: var(--danger); font-weight: 600; }
+    .wrong-item .wans.right { color: var(--success); font-weight: 700; }
+
+    .hint-box {
+      margin-top: 8px;
+      background: #ffffff;
+      border-right: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .hidden { display: none !important; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      transition: all 0.2s;
+    }
+
+    .step-dot.active {
+      width: 26px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--success);
+      font-weight: 700;
+      padding: 18px;
+      background: var(--success-bg);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <div class="header">
+      <h1>كويز الفيزياء الطبية النووية</h1>
+      <p>إعداد تفاعلي مرتب — 13 محاضرة (MCQ &amp; True/False)</p>
+    </div>
+
+    <div class="step-indicator" id="step-indicator">
+      <div class="step-dot active" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+    </div>
+
+    <!-- SCREEN 1: Select Lecture or Bundle -->
+    <div class="card" id="screen-1">
+      <div class="section-title">1. اختر المحاضرة المنفردة</div>
+      <div class="grid-lectures" id="lectures-grid"></div>
+
+      <div class="section-title" style="margin-top: 8px;">2. أو اختر دمج 3 محاضرات سوية</div>
+      <div class="grid-bundles" id="bundles-grid"></div>
+    </div>
+
+    <!-- SCREEN 2: Settings (Type + Order) -->
+    <div class="card hidden" id="screen-2">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div class="section-title" style="margin:0;" id="selected-label">الإعدادات</div>
+        <button class="btn btn-secondary btn-sm" onclick="goScreen(1)">تغيير المحاضرة</button>
+      </div>
+
+      <div class="section-title">نوع الأسئلة</div>
+      <div class="options-row" id="type-options">
+        <button class="choice-btn" data-type="mcq" onclick="selectType('mcq')">
+          <span class="title">MCQ فقط</span>
+          <span class="sub" id="mcq-count-sub">اختيارات متعددة</span>
+        </button>
+        <button class="choice-btn" data-type="tf" onclick="selectType('tf')">
+          <span class="title">True / False فقط</span>
+          <span class="sub" id="tf-count-sub">صح أو خطأ</span>
+        </button>
+        <button class="choice-btn" data-type="both" onclick="selectType('both')">
+          <span class="title">الاثنين سوية</span>
+          <span class="sub" id="both-count-sub">MCQ + T/F</span>
+        </button>
+      </div>
+
+      <div class="section-title">ترتيب الأسئلة</div>
+      <div class="options-row-2" id="order-options">
+        <button class="choice-btn selected" data-order="seq" onclick="selectOrder('seq')">
+          <span class="title">على التسلسل فقط</span>
+          <span class="sub">نفس ترتيب الأسئلة الأصلي</span>
+        </button>
+        <button class="choice-btn" data-order="shuffle" onclick="selectOrder('shuffle')">
+          <span class="title">خلط الترتيب</span>
+          <span class="sub">ترتيب عشوائي للأسئلة والخيارات</span>
+        </button>
+      </div>
+
+      <button class="btn btn-primary" onclick="startQuiz()">ابدأ الكويز (40 ثانية لكل سؤال) 🚀</button>
+    </div>
+
+    <!-- SCREEN 3: Active Quiz (1 question at a time) -->
+    <div class="card hidden" id="screen-3">
+      <div class="quiz-topbar">
+        <div class="progress-info" id="q-counter">سؤال 1 من 10</div>
+        <div class="timer-pill" id="timer-pill">⏱ <span id="timer-val">40</span>s</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="q-meta">
+        <span class="badge" id="q-week-badge">Week 01</span>
+        <span class="badge" id="q-type-badge" style="background:#f1f5f9;color:#334155;">MCQ</span>
+      </div>
+
+      <div class="q-text" id="q-text"></div>
+      <div class="q-options" id="q-options"></div>
+      <div class="status-note" id="status-note"></div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-secondary btn-sm" onclick="confirmQuit()">إنهاء / عودة</button>
+        <button class="btn btn-primary hidden" id="next-btn" style="width:auto; min-width:150px;" onclick="nextQuestion()">السؤال التالي ←</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: Results & Wrong-Only Review with Arabic Hints -->
+    <div class="card hidden" id="screen-4">
+      <div class="result-hero">
+        <div class="score-circle" id="score-circle">
+          <div class="pct" id="res-pct">0%</div>
+          <div class="frac" id="res-frac">0 / 0</div>
+        </div>
+        <h2 style="margin:0 0 6px; font-size:1.25rem;" id="res-title">النتيجة النهائية</h2>
+        <p style="margin:0; color:var(--muted); font-size:0.9rem;" id="res-sub"></p>
+
+        <div class="result-actions">
+          <button class="btn btn-danger hidden" id="retry-wrong-btn" onclick="retryWrongOnly()">إعادة الأسئلة الخاطئة فقط</button>
+          <button class="btn btn-primary" style="width:auto;" onclick="restartSameQuiz()">إعادة الكويز (Reset)</button>
+          <button class="btn btn-secondary" onclick="goScreen(1)">اختيار محاضرة أخرى</button>
+        </div>
+      </div>
+
+      <div id="wrong-review-section">
+        <div class="section-title">الأخطاء مع التوضيح (Hint) بالعربي</div>
+        <div class="wrong-list" id="wrong-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete Question Bank (13 Weeks)
+    const WEEKS_META = [
+      { id: 1, label: "المحاضرة 1", title: "Radiation", hasTF: false },
+      { id: 2, label: "المحاضرة 2", title: "Nuclear Binding Energy", hasTF: false },
+      { id: 3, label: "المحاضرة 3", title: "Nuclear Stability & Closed Shells", hasTF: true },
+      { id: 4, label: "المحاضرة 4", title: "Liquid Drop Model & SEMF", hasTF: true },
+      { id: 5, label: "المحاضرة 5", title: "Radioactivity & Laws of Decay", hasTF: true },
+      { id: 6, label: "المحاضرة 6", title: "Alpha, Beta & Gamma Radiation", hasTF: true },
+      { id: 7, label: "المحاضرة 7", title: "Natural Radioactivity & Equilibrium", hasTF: true },
+      { id: 8, label: "المحاضرة 8", title: "Applications of Radioactivity", hasTF: true },
+      { id: 9, label: "المحاضرة 9", title: "Interactions of Radiation with Matter", hasTF: true },
+      { id: 10, label: "المحاضرة 10", title: "Interaction of Photons with Matter", hasTF: true },
+      { id: 11, label: "المحاضرة 11", title: "Nuclear Fission & Fusion", hasTF: true },
+      { id: 12, label: "المحاضرة 12", title: "Neutron Interactions & Slowing Down", hasTF: true },
+      { id: 13, label: "المحاضرة 13", title: "Detectors & Accelerators", hasTF: true }
+    ];
+
+    const BUNDLES = [
+      { id: "b1", label: "دمج: محاضرة 1 + 2 + 3", weeks: [1, 2, 3] },
+      { id: "b2", label: "دمج: محاضرة 4 + 5 + 6", weeks: [4, 5, 6] },
+      { id: "b3", label: "دمج: محاضرة 7 + 8 + 9", weeks: [7, 8, 9] },
+      { id: "b4", label: "دمج: محاضرة 10 + 11 + 12", weeks: [10, 11, 12] },
+      { id: "b5", label: "المحاضرة 13 (أخيرة)", weeks: [13] }
+    ];
+
+    const QUESTIONS = [{"week": 1, "type": "mcq", "q": "Which of the following is a source of radiation production?", "options": ["Condensation", "Diffusion", "Radioactive decay", "Evaporation"], "answer": 2, "hint": "الاضمحلال الإشعاعي (Radioactive decay) هو المصدر الأساسي لإنتاج الإشعاع النووي."}, {"week": 1, "type": "mcq", "q": "Radiation is classified into:", "options": ["Alpha and beta radiation", "Ionizing and non-ionizing radiation", "X-rays and gamma rays", "Charged and uncharged radiation"], "answer": 1, "hint": "يُصنَّف الإشعاع بشكل رئيسي إلى إشعاع مؤيِّن (Ionizing) وغير مؤيِّن (Non-ionizing)."}, {"week": 1, "type": "mcq", "q": "Which of the following is classified as a light charged particle?", "options": ["Proton", "Deuteron", "Alpha particle", "Beta minus particle"], "answer": 3, "hint": "جسيم بيتا السالب (إلكترون) يُعد من الجسيمات المشحونة الخفيفة مقارنة بالبروتون وألفا."}, {"week": 1, "type": "mcq", "q": "A deuteron consists of:", "options": ["One proton only", "One proton and one neutron", "One proton and two neutrons", "Two protons and two neutrons"], "answer": 1, "hint": "الديوترون (نواة الديوتيريوم) يتكون من بروتون واحد ونيوترون واحد."}, {"week": 1, "type": "mcq", "q": "A triton consists of:", "options": ["One proton and one neutron", "One proton and two neutrons", "Two protons and two neutrons", "One proton only"], "answer": 1, "hint": "التريتون (نواة التريتيوم) يتكون من بروتون واحد ونيوترونَين اثنين."}, {"week": 1, "type": "mcq", "q": "Which of the following particles is uncharged and interacts mainly with the nucleus?", "options": ["Proton", "Alpha particle", "Neutron", "Beta particle"], "answer": 2, "hint": "النيوترون متعادل كهربائياً (غير مشحون) لذا يتفاعل بشكل أساسي مع النواة مباشرة."}, {"week": 1, "type": "mcq", "q": "Which of the following is an electromagnetic ionizing radiation?", "options": ["Microwaves", "Radio waves", "Visible light", "X-rays"], "answer": 3, "hint": "الأشعة السينية (X-rays) إشعاع كهرومغناطيسي مؤيِّن ذو طاقة عالية."}, {"week": 1, "type": "mcq", "q": "What is the average kinetic energy of alpha particles mentioned in the lecture?", "options": ["1-3 MeV", "4-7 MeV", "10-20 MeV", "20-30 MeV"], "answer": 1, "hint": "متوسط الطاقة الحركية لجسيمات ألفا المنبعثة هو بين 4 إلى 7 MeV."}, {"week": 1, "type": "mcq", "q": "During alpha decay, what happens to the mass number (A) and atomic number (Z)?", "options": ["A decreases by 2 and Z decreases by 4", "A and Z remain unchanged", "A decreases by 4 and Z decreases by 2", "A decreases by 1 and Z decreases by 1"], "answer": 2, "hint": "انبعاث ألفا (نواة هيليوم-4) يُنقص العدد الكتلي A بمقدار 4 والعدد الذري Z بمقدار 2."}, {"week": 1, "type": "mcq", "q": "Which statement about gamma rays is correct?", "options": ["They have mass and electric charge.", "They change both the atomic number and mass number.", "They are charged particles.", "They are electromagnetic radiation and travel at the speed of light."], "answer": 3, "hint": "أشعة غاما موجات كهرومغناطيسية عديمة الكتلة والشحنة وتنتقل بسرعة الضوء."}, {"week": 2, "type": "mcq", "q": "Nuclear binding energy is defined as the energy required to:", "options": ["Remove an electron from an atom.", "Separate a nucleus into its individual protons and neutrons.", "Increase the atomic number.", "Produce electromagnetic radiation."], "answer": 1, "hint": "طاقة الربط النووية هي الطاقة اللازمة لفصل النواة إلى مكوناتها (بروتونات ونيوترونات)."}, {"week": 2, "type": "mcq", "q": "Which of the following equations represents the mass defect?", "options": ["Δm = Zmn − Nmn", "Δm = M(A,Z) + Zmp + Nmn", "Δm = Zmp + Nmn − M(A,Z)", "Δm = M(A,Z) − Zmp"], "answer": 2, "hint": "نقص الكتلة (Δm) هو الفرق بين مجموع كتل النيوكليونات المنفردة وكتلة النواة الفعلية."}, {"week": 2, "type": "mcq", "q": "If the mass defect of a helium nucleus is 0.0305 u, its total nuclear binding energy is approximately:", "options": ["28.41 MeV", "14.20 MeV", "7.10 MeV", "56.82 MeV"], "answer": 0, "hint": "نضرب نقص الكتلة في 931.5 MeV: الناتج 0.0305 × 931.5 ≈ 28.41 MeV."}, {"week": 2, "type": "mcq", "q": "If a nucleus has a total binding energy of 80 MeV and a mass number of 10, its average binding energy is:", "options": ["800 MeV/nucleon", "80 MeV/nucleon", "10 MeV/nucleon", "8 MeV/nucleon"], "answer": 3, "hint": "متوسط طاقة الربط للنيوكليون = الطاقة الكلية ÷ العدد الكتلي = 80 ÷ 10 = 8 MeV/nucleon."}, {"week": 2, "type": "mcq", "q": "When a neutron is removed from a nucleus, which of the following occurs?", "options": ["Both A and Z decrease by one.", "A decreases by one, while Z remains unchanged.", "Z decreases by one, while A remains unchanged.", "Both A and Z remain unchanged."], "answer": 1, "hint": "إزالة نيوترون تُنقص العدد الكتلي A بواحد بينما يبقى العدد الذري Z ثابتاً."}, {"week": 2, "type": "mcq", "q": "In the Semi-Empirical Mass Formula (SEMF), the volume term is directly proportional to:", "options": ["A", "A^(2/3)", "Z²", "A^(-1/2)"], "answer": 0, "hint": "الحد الحجمي (Volume term) يتناسب طردياً مع العدد الكتلي A."}, {"week": 2, "type": "mcq", "q": "The surface term in the SEMF reduces nuclear binding energy because:", "options": ["Neutrons have a negative charge.", "The nuclear radius is constant.", "Surface nucleons interact with fewer neighboring nucleons.", "Protons and neutrons have identical masses."], "answer": 2, "hint": "النيوكليونات على السطح ترتبط بعدد أقل من الجيران مما يقلل طاقة الربط الكلية."}, {"week": 2, "type": "mcq", "q": "Which of the following correctly describes the Coulomb, asymmetry, and pairing terms in the SEMF?", "options": ["The Coulomb term increases binding energy.", "The asymmetry term originates from gravitational forces.", "The pairing term is positive for odd-odd nuclei.", "The Coulomb term accounts for proton repulsion, the asymmetry term accounts for neutron-proton imbalance, and the pairing term is positive for even-even nuclei."], "answer": 3, "hint": "حد كولوم يمثل تنافر البروتونات، وعدم التماثل يمثل فرق N و Z، والازدواج موجب للأنوية الزوجية-الزوجية."}, {"week": 2, "type": "mcq", "q": "Which type of radioactive emission leaves both the atomic number and mass number unchanged?", "options": ["Alpha emission.", "Gamma emission.", "Beta-minus emission.", "Neutron emission."], "answer": 1, "hint": "انبعاث غاما لا يغير عدد البروتونات أو النيوترونات لذا يبقى A و Z ثابتين."}, {"week": 2, "type": "mcq", "q": "A radioactive source has an activity of 2 Ci. What is its activity in Becquerel (Bq)?", "options": ["3.7 × 10^10 Bq", "7.4 × 10^6 Bq", "7.4 × 10^10 Bq", "3.7 × 10^9 Bq"], "answer": 2, "hint": "كل 1 كوري = 3.7×10^10 بيكريل، إذن 2 كوري = 7.4×10^10 بيكريل."}, {"week": 3, "type": "mcq", "q": "What chiefly identifies isotopes of one element?", "options": ["Same Z", "Same N", "Same A", "Same mass"], "answer": 0, "hint": "النظائر (Isotopes) لنفس العنصر تمتلك نفس العدد الذري Z."}, {"week": 3, "type": "mcq", "q": "Which is a nuclear magic number?", "options": ["13", "28", "33", "46"], "answer": 1, "hint": "الأعداد السحرية النووية هي: 2, 8, 20, 28, 50, 82, 126."}, {"week": 3, "type": "mcq", "q": "What is characteristic of a closed nuclear shell?", "options": ["Extra stability", "No nucleons", "Fission only", "Infinite size"], "answer": 0, "hint": "الأغلفة النووية المغلقة تمنح النواة استقراراً إضافياً عالياً."}, {"week": 3, "type": "mcq", "q": "How do heavier stable nuclei generally compare N and Z?", "options": ["N = 0", "N < Z always", "N > Z usually", "Z = 0"], "answer": 2, "hint": "في الأنوية الثقيلة المستقرة يكون عدد النيوترونات N أكبر من البروتونات Z لتقليل التنافر."}, {"week": 3, "type": "mcq", "q": "A 200 MBq source has a 4 h half-life. After 8 h, what remains?", "options": ["100 MBq", "50 MBq", "25 MBq", "200 MBq"], "answer": 1, "hint": "8 ساعات = عمري نصف (8÷4=2). بعد عمر نصف أول 100، وبعد الثاني 50 MBq."}, {"week": 3, "type": "mcq", "q": "Which is a doubly magic nuclide?", "options": ["O-16", "C-14", "H-3", "H-2"], "answer": 0, "hint": "الأوكسجين-16 يمتلك Z=8 و N=8 وكلاهما عدد سحري لذا هو مزدوج السحر."}, {"week": 3, "type": "mcq", "q": "Which decay is common for neutron-rich nuclei?", "options": ["Beta-minus", "Fusion", "Zero charge", "Pair production"], "answer": 0, "hint": "الأنوية الغنية بالنيوترونات تميل لاضمحلال بيتا السالب لتحويل نيوترون إلى بروتون."}, {"week": 3, "type": "mcq", "q": "Which combination generally gains pairing stability?", "options": ["Odd Z and odd N", "Even Z and even N", "Z = 0", "N = 0"], "answer": 1, "hint": "الأنوية الزوجية-الزوجية (Even Z, Even N) هي الأكثر استقراراً بسبب طاقة الازدواج."}, {"week": 3, "type": "mcq", "q": "On a nuclide chart, which quantities are plotted?", "options": ["Pressure and volume", "Z and N", "Dose and time", "Energy and LET"], "answer": 1, "hint": "مخطط النويدات يرسم العلاقة بين العدد الذري Z وعدد النيوترونات N."}, {"week": 3, "type": "mcq", "q": "Which process can remove nuclear excitation?", "options": ["Gamma emission", "Electron capture only", "Chemistry", "Scattering only"], "answer": 0, "hint": "انبعاث أشعة غاما يزيل طاقة الإثارة الزائدة من النواة."}, {"week": 3, "type": "tf", "q": "Some nuclides are unstable and decay spontaneously.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، بعض النويدات غير مستقرة وتضمحل تلقائياً."}, {"week": 3, "type": "tf", "q": "All stable nuclei have exactly equal numbers of protons and neutrons.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، هذا صحيح فقط للأنوية الخفيفة؛ الثقيلة تحتوي نيوترونات أكثر (N > Z)."}, {"week": 3, "type": "tf", "q": "Heavier stable nuclei usually have more neutrons than protons.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، لزيادة القوة النووية الجاذبة ومواجهة تنافر البروتونات."}, {"week": 3, "type": "tf", "q": "The nuclear shell model includes quantized energy states.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، نموذج الغلاف النووي يعتمد على مستويات طاقة مكمّاة."}, {"week": 3, "type": "tf", "q": "After one physical half-life, about half of a large sample remains undecayed.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، هذا هو تعريف عمر النصف الفيزيائي."}, {"week": 3, "type": "tf", "q": "A nucleus may be doubly magic when both proton and neutron shells are filled.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، مثل الهيليوم-4 والأوكسجين-16."}, {"week": 3, "type": "tf", "q": "Every isotope with a magic proton number must be stable.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، وجود عدد سحري يزيد الاستقرار النسبي ولا يعني أن كل النظائر مستقرة حتماً."}, {"week": 3, "type": "tf", "q": "Even-even nuclei often benefit from nucleon pairing.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، الازدواج يزيد من استقرار الأنوية الزوجية-الزوجية."}, {"week": 3, "type": "tf", "q": "Carbon-12 and carbon-14 have different proton numbers.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، كلاهما كربون لذا لهما نفس عدد البروتونات (Z=6) ويختلفان بالنيوترونات."}, {"week": 3, "type": "tf", "q": "Gamma emission normally changes the mass number A.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، أشعة غاما طاقة كهرومغناطيسية ولا تغير العدد الكتلي A."}, {"week": 4, "type": "mcq", "q": "Which A and Z values describe helium-4?", "options": ["A = 4, Z = 2", "A = 2, Z = 4", "A = 4, Z = 4", "A = 2, Z = 2"], "answer": 0, "hint": "هيليوم-4 يتكون من بروتونين (Z=2) ونيوترونين (A=4)."}, {"week": 4, "type": "mcq", "q": "Which statement correctly relates the Liquid Drop Model and SEMF?", "options": ["SEMF is unrelated to nuclear models", "The liquid drop model is exact", "SEMF mathematically estimates binding using fitted coefficients", "Both methods directly measure nuclear masses"], "answer": 2, "hint": "معادلة SEMF هي الصياغة الرياضية التقريبية لنموذج القطرة السائلة."}, {"week": 4, "type": "mcq", "q": "What is the volume contribution for A = 4, av = 15.8 MeV?", "options": ["+15.8 MeV", "+63.2 MeV", "-63.2 MeV", "+31.6 MeV"], "answer": 1, "hint": "الحد الحجمي = av × A = 15.8 × 4 = +63.2 MeV."}, {"week": 4, "type": "mcq", "q": "What is the surface contribution for helium-4?", "options": ["+46.11 MeV", "-18.30 MeV", "-46.11 MeV", "0 MeV"], "answer": 2, "hint": "الحد السطحي سالب ويقلل طاقة الربط: للهيليوم-4 ≈ -46.11 MeV."}, {"week": 4, "type": "mcq", "q": "The Coulomb contribution to helium-4 is approximately:", "options": ["+0.90 MeV", "-7.14 MeV", "0 MeV", "-0.90 MeV"], "answer": 3, "hint": "تنافر كولوم يقلل طاقة الربط وبقيمته التقريبية للهيليوم-4 هي -0.90 MeV."}, {"week": 4, "type": "mcq", "q": "What is the helium-4 asymmetry contribution?", "options": ["0 MeV", "-23.2 MeV", "+23.2 MeV", "-4.0 MeV"], "answer": 0, "hint": "لأن عدد البروتونات يساوي النيوترونات (N=Z=2)، حد عدم التماثل يساوي صفراً."}, {"week": 4, "type": "mcq", "q": "For even-even helium-4, δ = +12 / √A is:", "options": ["-6 MeV", "+6 MeV", "0 MeV", "+12 MeV"], "answer": 1, "hint": "δ = +12 ÷ √4 = +12 ÷ 2 = +6 MeV."}, {"week": 4, "type": "mcq", "q": "What is the total SEMF binding energy of helium-4?", "options": ["46.11 MeV", "28.30 MeV", "22.19 MeV", "63.20 MeV"], "answer": 2, "hint": "مجموع حدود SEMF للهيليوم-4: 63.2 - 46.11 - 0.90 + 0 + 6 = 22.19 MeV."}, {"week": 4, "type": "mcq", "q": "What is the predicted binding energy per nucleon?", "options": ["22.19 MeV", "7.07 MeV", "2.00 MeV", "5.55 MeV"], "answer": 3, "hint": "22.19 ÷ 4 = 5.55 MeV/nucleon."}, {"week": 4, "type": "mcq", "q": "Why is helium-4 less accurately described by SEMF?", "options": ["Light-nucleus shell/cluster effects", "No neutrons", "No protons", "SEMF is exact"], "answer": 0, "hint": "الأنوية الخفيفة مثل هيليوم-4 تتأثر بتأثيرات الغلاف المغلق مما يجعل SEMF أقل دقة عليها."}, {"week": 4, "type": "tf", "q": "The volume term adds positively to binding energy.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، الحد الحجمي يمثل التجاذب النووي لذا إشارته موجبة."}, {"week": 4, "type": "tf", "q": "The surface term increases total nuclear binding energy.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، الحد السطحي سالب ويقلل من طاقة الربط."}, {"week": 4, "type": "tf", "q": "Helium-4 contains two protons and two neutrons.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 4, "type": "tf", "q": "Proton-proton repulsion is included in the Coulomb term.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، حد كولوم يحسب طاقة التنافر الكهربائي بين البروتونات."}, {"week": 4, "type": "tf", "q": "The asymmetry term for helium-4 is zero.", "options": ["True", "False"], "answer": 0, "hint": "صحيح لأن N = Z."}, {"week": 4, "type": "tf", "q": "For helium-4, the pairing term is +6 MeV when ap = 12 MeV.", "options": ["True", "False"], "answer": 0, "hint": "صحيح: +12 / √4 = +6 MeV."}, {"week": 4, "type": "tf", "q": "The Coulomb correction for helium-4 is about -9.0 MeV.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، القيمة هي حوالي -0.90 MeV وليس -9.0 MeV."}, {"week": 4, "type": "tf", "q": "The calculated SEMF binding energy for helium-4 is 22.19 MeV.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، هذه هي النتيجة المحسوبة بالمعادلة."}, {"week": 4, "type": "tf", "q": "For helium-4, the SEMF prediction equals the measured 28.30 MeV.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، المحسوب 22.19 بينما المقاس عملياً 28.30 MeV بسبب تأثير الغلاف."}, {"week": 4, "type": "tf", "q": "The SEMF expresses liquid-drop ideas in an approximate binding-energy equation.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 5, "type": "mcq", "q": "What is the SI unit of activity?", "options": ["Gray", "Becquerel", "Sievert", "Tesla"], "answer": 1, "hint": "البيكريل (Bq) هو وحدة النشاط الإشعاعي بالنظام الدولي (انحلال واحد/ثانية)."}, {"week": 5, "type": "mcq", "q": "Which formula gives radioactive decay?", "options": ["N = N0 e^(-λt)", "N = N0 + λt", "N = λt", "N = tN0"], "answer": 0, "hint": "الاضمحلال الإشعاعي يتبع قانوناً أسياً متناقصاً: N = N0 e^(-λt)."}, {"week": 5, "type": "mcq", "q": "Which relation defines activity?", "options": ["A = N / λ", "A = λN", "A = mc²", "A = Z + N"], "answer": 1, "hint": "النشاط الإشعاعي يساوي ثابت الاضمحلال في عدد الأنوية: A = λN."}, {"week": 5, "type": "mcq", "q": "What is the half-life relation?", "options": ["T½ = λ / ln 2", "T½ = ln 2 / λ", "T½ = λ²", "T½ = N / 2"], "answer": 1, "hint": "عمر النصف = ln(2) مقسوماً على ثابت الاضمحلال λ."}, {"week": 5, "type": "mcq", "q": "What remains after two half-lives?", "options": ["75%", "50%", "25%", "0%"], "answer": 2, "hint": "بعد عمر نصف واحد يبقى 50%، وبعد الثاني يبقى نصف الـ50% وهو 25%."}, {"week": 5, "type": "mcq", "q": "If T½ = 2 h, how much remains after 6 h?", "options": ["50%", "25%", "12.5%", "6.25%"], "answer": 2, "hint": "6 ساعات = 3 أعمار نصف: (1/2)³ = 1/8 = 12.5%."}, {"week": 5, "type": "mcq", "q": "What does a larger λ usually imply?", "options": ["Slower decay", "Longer half-life", "Faster decay", "Zero activity"], "answer": 2, "hint": "كلما كبر ثابت الاضمحلال λ كان الاضمحلال أسرع وعمر النصف أقصر."}, {"week": 5, "type": "mcq", "q": "Which quantity counts decays per second?", "options": ["Activity", "Absorbed dose", "LET", "Mass number"], "answer": 0, "hint": "النشاط الإشعاعي (Activity) يقيس عدد الانحلالات في الثانية."}, {"week": 5, "type": "mcq", "q": "Which two processes affect effective half-life?", "options": ["Physical decay and biological loss", "Heating and cooling", "Fission and fusion", "Compton and photoelectric"], "answer": 0, "hint": "عمر النصف الفعال يجمع بين الاضمحلال الفيزيائي والطرح البيولوجي من الجسم."}, {"week": 5, "type": "mcq", "q": "What is the shape of a radioactive decay curve?", "options": ["Exponential decrease", "Straight increase", "Circular", "Constant forever"], "answer": 0, "hint": "منحنى الاضمحلال هو تناقص أسي (Exponential decrease)."}, {"week": 5, "type": "tf", "q": "Radioactive decay is spontaneous and random for a particular nucleus.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، لا يمكن التنبؤ بلحظة اضمحلال نواة واحدة بعينها."}, {"week": 5, "type": "tf", "q": "Activity is measured in becquerels, or decays per second.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 5, "type": "tf", "q": "The decay constant λ has units of time, not inverse time.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، وحدة λ هي مقلوب الزمن (s⁻¹)."}, {"week": 5, "type": "tf", "q": "The equation A = λN relates activity to the number of nuclei.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 5, "type": "tf", "q": "A radioactive sample decreases linearly to zero with time.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، تتناقص بشكل أسي وليس خطياً."}, {"week": 5, "type": "tf", "q": "After one half-life, half the original radioactive nuclei remain.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 5, "type": "tf", "q": "The half-life equals ln(2) times λ.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، عمر النصف يساوي ln(2) مقسوماً على λ وليس مضروباً فيه."}, {"week": 5, "type": "tf", "q": "After three half-lives, one-eighth of the initial activity remains.", "options": ["True", "False"], "answer": 0, "hint": "صحيح: (1/2)³ = 1/8."}, {"week": 5, "type": "tf", "q": "Biological elimination can shorten effective half-life in a patient.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، لأن الجسم يطرح المادة المشعة فيُسرع من زوالها."}, {"week": 5, "type": "tf", "q": "Radioactivity measures absorbed energy per kilogram in gray.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، الجراي (Gy) وحدة الجرعة الممتصة وليس النشاط الإشعاعي."}, {"week": 6, "type": "mcq", "q": "What is emitted in alpha decay?", "options": ["Electron", "Helium-4 nucleus", "Photon only", "Neutron only"], "answer": 1, "hint": "جسيم ألفا هو نواة هيليوم-4 (بروتونان ونيوترونان)."}, {"week": 6, "type": "mcq", "q": "How does A change in alpha decay?", "options": ["-4", "+4", "-1", "Unchanged"], "answer": 0, "hint": "ينقص العدد الكتلي A بمقدار 4."}, {"week": 6, "type": "mcq", "q": "How does Z change in beta-minus decay?", "options": ["-2", "-1", "+1", "Unchanged"], "answer": 2, "hint": "يتحول نيوترون إلى بروتون، لذا يزداد العدد الذري Z بمقدار +1."}, {"week": 6, "type": "mcq", "q": "What is the charge of a beta-minus particle?", "options": ["Positive", "Zero", "Negative", "Variable"], "answer": 2, "hint": "جسيم بيتا السالب هو إلكترون عالي السرعة وشحنته سالبة."}, {"week": 6, "type": "mcq", "q": "What is gamma radiation?", "options": ["Helium nucleus", "High-energy photon", "Neutron", "Positively charged ion"], "answer": 1, "hint": "أشعة غاما هي فوتونات كهرومغناطيسية عالية الطاقة."}, {"week": 6, "type": "mcq", "q": "Which radiation often has the shortest range in air?", "options": ["Alpha", "Gamma", "X ray", "Neutron"], "answer": 0, "hint": "ألفا ثقيلة ومشحونة فتفقد طاقتها بسرعة ولها أقصر مدى."}, {"week": 6, "type": "mcq", "q": "Which is commonly used for alpha shielding externally?", "options": ["Thin paper", "Thick lead only", "No material", "Concrete metre only"], "answer": 0, "hint": "ورقة رقيقة أو طبقة الجلد الميت كافية لإيقاف جسيمات ألفا."}, {"week": 6, "type": "mcq", "q": "Which emission usually leaves A and Z unchanged?", "options": ["Alpha", "Beta-minus", "Gamma", "Fission"], "answer": 2, "hint": "أشعة غاما لا تغير A أو Z."}, {"week": 6, "type": "mcq", "q": "Which is an ionizing charged particle?", "options": ["Alpha particle", "Gamma photon", "X-ray photon", "Visible photon"], "answer": 0, "hint": "ألفا جسيم مشحون ومؤيِّن مباشرة."}, {"week": 6, "type": "mcq", "q": "What is a key risk of internal alpha contamination?", "options": ["Short range ensures no damage", "High local energy deposition", "No ionization", "Only chemical color change"], "answer": 1, "hint": "عند دخول ألفا للجسم تودع طاقتها العالية بمسافة قصيرة جداً فتسبب ضرراً نسيجياً كبيراً."}, {"week": 6, "type": "tf", "q": "An alpha particle consists of two protons and two neutrons.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 6, "type": "tf", "q": "Alpha decay increases mass number by four.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، ينقص العدد الكتلي بمقدار 4."}, {"week": 6, "type": "tf", "q": "Beta-minus emission changes a neutron into a proton.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، مع انبعاث إلكترون وضديد نيوترينو."}, {"week": 6, "type": "tf", "q": "Beta-minus decay reduces the atomic number by one.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، يزيد العدد الذري Z بمقدار 1."}, {"week": 6, "type": "tf", "q": "Gamma radiation is electromagnetic radiation from a nucleus.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 6, "type": "tf", "q": "Gamma emission normally changes both Z and A.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، لا يغير Z ولا A."}, {"week": 6, "type": "tf", "q": "Alpha particles are highly ionizing but have short ranges.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 6, "type": "tf", "q": "A sheet of paper is usually sufficient to stop penetrating gamma rays.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، الورقة توقف ألفا فقط؛ غاما تحتاج رصاصاً أو خرسانة سميكة."}, {"week": 6, "type": "tf", "q": "Internal intake of an alpha emitter can be hazardous.", "options": ["True", "False"], "answer": 0, "hint": "صحيح، بسبب التأين الكثيف الموضعي."}, {"week": 6, "type": "tf", "q": "A beta-minus particle is a helium nucleus.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، نواة الهيليوم هي ألفا وليس بيتا."}, {"week": 7, "type": "mcq", "q": "Which naturally occurring gas is radioactive?", "options": ["Oxygen", "Radon", "Nitrogen", "Helium-4"], "answer": 1, "hint": "غاز الرادون (Radon) غاز طبيعي مشع."}, {"week": 7, "type": "mcq", "q": "What is a daughter nuclide?", "options": ["Nuclide formed by parent decay", "Element's electron", "Shielding block", "Stable photon"], "answer": 0, "hint": "النويدة الوليدة (Daughter) هي الناتجة عن اضمحلال النواة الأم."}, {"week": 7, "type": "mcq", "q": "Which describes a decay series?", "options": ["Repeated nuclear transformations", "One chemical reaction", "Electron orbit", "Constant temperature"], "answer": 0, "hint": "سلسلة الاضمحلال هي تحولات نووية متتابعة حتى الوصول لنواة مستقرة."}, {"week": 7, "type": "mcq", "q": "Which is a primordial radionuclide?", "options": ["Uranium-238", "Stable carbon-12", "Stable oxygen-16", "Stable helium-4"], "answer": 0, "hint": "اليورانيوم-238 من النويدات المشعة البدائية الموجودة منذ تشكل الأرض."}, {"week": 7, "type": "mcq", "q": "What is compared in parent-daughter equilibrium?", "options": ["Activities", "Temperatures", "Pressures", "Volumes"], "answer": 0, "hint": "التوازن الإشعاعي يقارن بين نشاط (Activity) الأم والوليدة."}, {"week": 7, "type": "mcq", "q": "Which half-life pattern favors secular equilibrium?", "options": ["Parent much longer than daughter", "Parent much shorter", "Both zero", "Neither decays"], "answer": 0, "hint": "التوازن المزمن (Secular) يحدث عندما يكون عمر نصف الأم أطول بكثير من الوليدة."}, {"week": 7, "type": "mcq", "q": "Which half-life pattern permits transient equilibrium?", "options": ["Parent somewhat longer than daughter", "Parent much shorter than daughter", "Stable parent", "Stable daughter only"], "answer": 0, "hint": "التوازن العابر (Transient) يحدث عندما يكون عمر نصف الأم أطول قليلاً من الوليدة."}, {"week": 7, "type": "mcq", "q": "Where can environmental radon accumulate?", "options": ["Poorly ventilated indoor spaces", "Only deep ocean", "Only vacuum", "Only sealed medical syringes"], "answer": 0, "hint": "يتراكم الرادون في الأماكن المغلقة سيئة التهوية."}, {"week": 7, "type": "mcq", "q": "Which is a source of natural background radiation?", "options": ["Cosmic radiation", "Only hospital imaging", "Only reactors", "Only x-ray tubes"], "answer": 0, "hint": "الأشعة الكونية مصدر طبيعي لخلفية الإشعاع."}, {"week": 7, "type": "mcq", "q": "Which statement about daughter nuclei is correct?", "options": ["They are always stable", "They may undergo further decay", "They always have same Z", "They contain no nucleons"], "answer": 1, "hint": "النويدة الوليدة قد تكون مشعة هي نفسها وتضمحل لاحقاً."}, {"week": 7, "type": "tf", "q": "Radon is an important source of natural background radiation.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 7, "type": "tf", "q": "Primordial radionuclides have existed since Earth's early history.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 7, "type": "tf", "q": "A decay chain contains only one radioactive nuclide.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، السلسلة تحتوي عدة نويدات مشعة متتابعة."}, {"week": 7, "type": "tf", "q": "A daughter nuclide can itself be radioactive.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 7, "type": "tf", "q": "Secular equilibrium can occur when parent half-life is much longer than the daughter's.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 7, "type": "tf", "q": "At secular equilibrium, the daughter activity is always exactly zero.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، عند التوازن المزمن يتساوى نشاط الوليدة مع نشاط الأم."}, {"week": 7, "type": "tf", "q": "Radioactive equilibrium concerns activities of parent and daughter nuclides.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 7, "type": "tf", "q": "Transient equilibrium is impossible when a parent decays to a daughter.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، يحدث التوازن العابر عندما يكون T½ للأم أطول قليلاً من الوليدة."}, {"week": 7, "type": "tf", "q": "Radon gas can originate from uranium-series decay.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 7, "type": "tf", "q": "All naturally occurring radioactive nuclides belong to long decay chains.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، هناك نويدات مثل بوتاسيوم-40 وكربون-14 تضمحل مباشرة بدون سلسلة طويلة."}, {"week": 8, "type": "mcq", "q": "What does PET stand for?", "options": ["Photon Electron Treatment", "Positron Emission Tomography", "Proton Energy Therapy", "Particle Exposure Tracking"], "answer": 1, "hint": "PET تعني التصوير المقطعي بالإصدار البوزيتروني."}, {"week": 8, "type": "mcq", "q": "Which imaging method uses a gamma camera?", "options": ["SPECT", "Ultrasound", "MRI only", "Optical microscopy"], "answer": 0, "hint": "تصوير SPECT يستخدم كاميرا غاما لكشف الإشعاع."}, {"week": 8, "type": "mcq", "q": "Which radionuclide is widely used for SPECT?", "options": ["Tc-99m", "Stable C-12", "Stable O-16", "Stable Fe-56"], "answer": 0, "hint": "التكنيتيوم-99m هو الأكثر استخداماً في التصوير التشخيصي (SPECT)."}, {"week": 8, "type": "mcq", "q": "What is the energy of each annihilation photon in PET?", "options": ["140 keV", "511 keV", "1.022 keV", "6 MeV"], "answer": 1, "hint": "إفناء البوزيترون والإلكترون ينتج فوتونين طاقة كل منهما 511 keV."}, {"week": 8, "type": "mcq", "q": "What does a radiotracer principally reveal?", "options": ["Only bone density", "Biological distribution/function", "Only room temperature", "Only blood type"], "answer": 1, "hint": "المتتبع الإشعاعي يُظهر الوظيفة الحيوية وتوزيع المادة داخل الأعضاء."}, {"week": 8, "type": "mcq", "q": "What is the SI unit of activity?", "options": ["Gy", "Bq", "Sv", "W"], "answer": 1, "hint": "وحدة النشاط هي البيكريل (Bq)."}, {"week": 8, "type": "mcq", "q": "What is the SI unit of absorbed dose?", "options": ["Bq", "Gy", "Hz", "m"], "answer": 1, "hint": "وحدة الجرعة الممتصة هي الجراي (Gy)."}, {"week": 8, "type": "mcq", "q": "Which approach is used in radionuclide therapy?", "options": ["Targeted radioactive substance", "Only MRI gradients", "Only ultrasound", "Only visible light"], "answer": 0, "hint": "العلاج بالنويدات المشعة يعتمد على مواد مشعة موجهة للخلايا المستهدفة."}, {"week": 8, "type": "mcq", "q": "What does ALARA refer to?", "options": ["As Low As Reasonably Achievable", "All Levels Are Radiation Absorbed", "Always Lead All Rooms", "Activity Limit And Range"], "answer": 0, "hint": "مبدأ ALARA يعني: أقل مستوى إشعاع ممكن تحقيقه بشكل معقول."}, {"week": 8, "type": "mcq", "q": "Which principle reduces occupational exposure?", "options": ["Longer time near source", "Less shielding", "Increase distance", "Remove contamination controls"], "answer": 2, "hint": "زيادة المسافة من المصدر (قانون التربيع العكسي) تقلل التعرض الإشعاعي."}, {"week": 8, "type": "tf", "q": "A radiotracer can be used to assess the function of an organ.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 8, "type": "tf", "q": "SPECT records pairs of 511-keV annihilation photons in coincidence.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، هذا مبدأ عمل PET وليس SPECT."}, {"week": 8, "type": "tf", "q": "PET commonly relies on positron annihilation photons.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 8, "type": "tf", "q": "A gamma camera detects gamma radiation to form images.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 8, "type": "tf", "q": "Technetium-99m is commonly used in diagnostic nuclear medicine.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 8, "type": "tf", "q": "Therapeutic radionuclides are used only to provide detailed images.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، النويدات العلاجية تُستخدم لتدمير الخلايا غير الطبيعية (مثل الأورام)."}, {"week": 8, "type": "tf", "q": "Activity and absorbed dose are identical quantities.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، النشاط يقيس الانحلالات/ثانية (Bq) والجرعة الممتصة تقيس الطاقة/كغم (Gy)."}, {"week": 8, "type": "tf", "q": "The ALARA principle encourages keeping exposures reasonably low.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 8, "type": "tf", "q": "The becquerel is equal to one joule per kilogram.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، جول/كغم هو الجراي (Gy) وليس البيكريل."}, {"week": 8, "type": "tf", "q": "A radiotracer's distribution can reflect biological processes.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 9, "type": "mcq", "q": "Which event removes an electron from an atom?", "options": ["Excitation only", "Ionization", "Reflection", "Fusion"], "answer": 1, "hint": "التأين (Ionization) هو إزالة إلكترون من الذرة."}, {"week": 9, "type": "mcq", "q": "Which is directly ionizing?", "options": ["Gamma photon", "X-ray photon", "Alpha particle", "Neutron"], "answer": 2, "hint": "الجسيمات المشحونة مثل ألفا تؤيِّن المادة مباشرة."}, {"week": 9, "type": "mcq", "q": "Which is an uncharged radiation type?", "options": ["Electron", "Proton", "Alpha particle", "Neutron"], "answer": 3, "hint": "النيوترون متعادل كهربائياً (غير مشحون)."}, {"week": 9, "type": "mcq", "q": "What does LET mean?", "options": ["Linear Energy Transfer", "Local Electron Temperature", "Large Exposure Time", "Low Energy Therapy"], "answer": 0, "hint": "LET هو الانتقال الخطي للطاقة (طاقة مودعة لكل وحدة طول مسار)."}, {"week": 9, "type": "mcq", "q": "Which unit represents absorbed dose?", "options": ["Bq", "Gy", "Hz", "MeV/c²"], "answer": 1, "hint": "وحدة الجرعة الممتصة هي الجراي (Gy)."}, {"week": 9, "type": "mcq", "q": "If 0.002 J is absorbed by 0.001 kg, what is dose?", "options": ["0.5 Gy", "1 Gy", "2 Gy", "20 Gy"], "answer": 2, "hint": "الجرعة = الطاقة ÷ الكتلة = 0.002 ÷ 0.001 = 2 Gy."}, {"week": 9, "type": "mcq", "q": "What can an excited atom do?", "options": ["Release energy without electron removal", "Disappear", "Lose all protons", "Always fission"], "answer": 0, "hint": "الذرة المثارة تفقد طاقتها الزائدة (بإصدار فوتون) دون نزع إلكترون."}, {"week": 9, "type": "mcq", "q": "Which photon process ejects a bound electron?", "options": ["Photoelectric effect", "Elastic neutron scatter", "Fusion", "Alpha decay"], "answer": 0, "hint": "التأثير الكهروضوئي يُخرج إلكتروناً مقيداً بامتصاص كامل للفوتون."}, {"week": 9, "type": "mcq", "q": "Why are neutrons indirectly ionizing?", "options": ["They do not carry electric charge", "They are electrons", "They lack mass", "They are visible light"], "answer": 0, "hint": "لأنها غير مشحونة فلا تتفاعل كهربائياً مع الإلكترونات مباشرة."}, {"week": 9, "type": "mcq", "q": "Which type commonly has dense ionization over a short range?", "options": ["Alpha particles", "Low-energy visible light", "Radio waves", "All photons equally"], "answer": 0, "hint": "جسيمات ألفا تملك LET عالياً وتُحدث تأيناً كثيفاً بمسافة قصيرة."}, {"week": 9, "type": "tf", "q": "Ionization removes an electron from an atom or molecule.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 9, "type": "tf", "q": "Excitation and ionization always describe exactly the same event.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، الإثارة تنقل الإلكترون لمستوى أعلى دون إخراجه، والتأين يُخرجه."}, {"week": 9, "type": "tf", "q": "Alpha particles are directly ionizing charged particles.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 9, "type": "tf", "q": "Gamma rays are electrically charged particles.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، أشعة غاما فوتونات غير مشحونة."}, {"week": 9, "type": "tf", "q": "Charged particles can lose energy through interactions with electrons.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 9, "type": "tf", "q": "Compton scattering is an interaction of photons with matter.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 9, "type": "tf", "q": "Neutrons mainly interact through their nuclear interactions.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 9, "type": "tf", "q": "Linear energy transfer describes energy deposition per unit track length.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 9, "type": "tf", "q": "One gray is one joule of absorbed energy per kilogram.", "options": ["True", "False"], "answer": 0, "hint": "صحيح: 1 Gy = 1 J/kg."}, {"week": 9, "type": "tf", "q": "Absorbed dose is expressed in becquerels.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، تُقاس بالجراي (Gy) وليس البيكريل."}, {"week": 10, "type": "mcq", "q": "Which process absorbs the incident photon completely?", "options": ["Compton scattering", "Photoelectric effect", "Elastic neutron scatter", "Fusion"], "answer": 1, "hint": "في التأثير الكهروضوئي يُمتص الفوتون الساقط بالكامل."}, {"week": 10, "type": "mcq", "q": "Which process produces a scattered photon?", "options": ["Compton scattering", "Alpha decay", "Beta-minus decay", "Fusion"], "answer": 0, "hint": "تشتت كومبتون ينتج فوتوناً مشتتاً بطاقة أقل واتجاه جديد."}, {"week": 10, "type": "mcq", "q": "Which products are made in pair production?", "options": ["Two neutrons", "Electron and positron", "Two protons", "Two gamma rays only"], "answer": 1, "hint": "إنتاج الزوج ينتج إلكتروناً وبوزيتروناً."}, {"week": 10, "type": "mcq", "q": "What is the nuclear-field pair-production threshold?", "options": ["0.140 MeV", "0.511 MeV", "1.022 MeV", "2.044 GeV"], "answer": 2, "hint": "عتبة إنتاج الزوج في المجال النووي هي 1.022 MeV."}, {"week": 10, "type": "mcq", "q": "What is the electron-field triplet-production threshold?", "options": ["0.511 MeV", "1.022 keV", "1.022 MeV", "2.044 MeV"], "answer": 3, "hint": "إنتاج الثلاثي (Triplet) في مجال الإلكترون يتطلب 2.044 MeV على الأقل."}, {"week": 10, "type": "mcq", "q": "Which equation models narrow-beam photon attenuation?", "options": ["I = I0 e^(-μx)", "I = I0 + μx", "I = μ / I0", "I = λN"], "answer": 0, "hint": "معادلة التوهين الأسي للفوتونات هي I = I0 e^(-μx)."}, {"week": 10, "type": "mcq", "q": "What does one half-value layer do?", "options": ["Doubles intensity", "Halves intensity", "Stops all photons", "Doubles photon energy"], "answer": 1, "hint": "طبقة نصف القيمة (HVL) تخفّض شدة الحزمة إلى النصف (50%)."}, {"week": 10, "type": "mcq", "q": "What is the unit of linear attenuation coefficient μ?", "options": ["m⁻¹ or cm⁻¹", "Gy", "Bq", "MeV"], "answer": 0, "hint": "وحدة معامل التوهين الخطي هي مقلوب الطول (cm⁻¹ أو m⁻¹)."}, {"week": 10, "type": "mcq", "q": "At diagnostic energies, photoelectric interactions favor materials with:", "options": ["Higher atomic number", "Lower atomic number always", "No electrons", "Zero density"], "answer": 0, "hint": "التأثير الكهروضوئي يزداد بشدة مع زيادة العدد الذري Z."}, {"week": 10, "type": "mcq", "q": "What is a consequence of Compton scatter?", "options": ["Reduced image contrast", "Higher nuclear mass number", "Neutron capture", "Alpha emission"], "answer": 0, "hint": "الفوتونات المشتتة بتأثير كومبتون تقلل تباين الصورة وتزيد التعرض."}, {"week": 10, "type": "tf", "q": "The photoelectric effect involves complete photon absorption.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 10, "type": "tf", "q": "Compton scattering changes the direction of a photon.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 10, "type": "tf", "q": "Pair production creates an electron and a positron.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 10, "type": "tf", "q": "The nuclear-field pair-production threshold is 0.511 MeV.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، العتبة هي 1.022 MeV (ضعف كتلة الإلكترون)."}, {"week": 10, "type": "tf", "q": "Triplet production in an electron field requires at least 2.044 MeV.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 10, "type": "tf", "q": "For a narrow monoenergetic beam, I = I0 e^(-μx).", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 10, "type": "tf", "q": "The half-value layer reduces beam intensity by 90%.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، تقللها إلى النصف (50%) وليس 90%."}, {"week": 10, "type": "tf", "q": "For narrow monoenergetic beams, HVL = ln(2) / μ.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 10, "type": "tf", "q": "Photoelectric absorption is completely independent of atomic number.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، يعتمد بشكل كبير على العدد الذري Z."}, {"week": 10, "type": "tf", "q": "Scattered photons can affect image quality and staff exposure.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 11, "type": "mcq", "q": "Which describes fission?", "options": ["Splitting a heavy nucleus", "Joining light nuclei", "Ionizing air", "Photon scattering"], "answer": 0, "hint": "الانشطار (Fission) هو انقسام نواة ثقيلة إلى شظايا أصغر."}, {"week": 11, "type": "mcq", "q": "Which describes fusion?", "options": ["Splitting uranium", "Combining light nuclei", "Beta-minus decay", "Gamma absorption"], "answer": 1, "hint": "الاندماج (Fusion) هو اتحاد أنوية خفيفة لتكوين نواة أثقل."}, {"week": 11, "type": "mcq", "q": "What can sustain a fission chain reaction?", "options": ["Neutrons", "Electrons only", "Visible photons", "Chemical bonds"], "answer": 0, "hint": "النيوترونات المنبعثة من الانشطار تحفّز انشطارات جديدة وتستديم التفاعل المتسلسل."}, {"week": 11, "type": "mcq", "q": "What is a reactor moderator used for?", "options": ["Slow neutrons", "Raise temperature only", "Emit positrons", "Create vacuum"], "answer": 0, "hint": "المهدئ (Moderator) يُستخدم لإبطاء النيوترونات السريعة."}, {"week": 11, "type": "mcq", "q": "What do control rods mainly do?", "options": ["Absorb neutrons", "Create more protons", "Measure blood glucose", "Increase electron charge"], "answer": 0, "hint": "قضبان التحكم تمتص النيوترونات لتنظيم معدل التفاعل المتسلسل."}, {"week": 11, "type": "mcq", "q": "Where is fusion a major energy source?", "options": ["Stars", "Ordinary batteries", "X-ray tubes", "Gamma cameras"], "answer": 0, "hint": "الاندماج النووي هو مصدر الطاقة الرئيسي في النجوم والشمس."}, {"week": 11, "type": "mcq", "q": "Which is an example of a heavy fissile nuclide?", "options": ["Uranium-235", "Carbon-12", "Helium-4", "Stable oxygen-16"], "answer": 0, "hint": "اليورانيوم-235 مثال كلاسيكي على النويدات الثقيلة القابلة للانشطار."}, {"week": 11, "type": "mcq", "q": "Which may be produced in nuclear fission?", "options": ["Fission fragments and neutrons", "Only stable helium", "Only electrons", "Only visible light"], "answer": 0, "hint": "ينتج عن الانشطار شظايا انشطار ونيوترونات وطاقة عالية."}, {"week": 11, "type": "mcq", "q": "Which is a medical use of nuclear reactors?", "options": ["Producing some radioisotopes", "MRI pulse sequencing", "Ultrasound imaging", "Optical lenses"], "answer": 0, "hint": "تُستخدم المفاعلات النووية لإنتاج بعض النظائر المشعة الطبية."}, {"week": 11, "type": "mcq", "q": "Which statement is true?", "options": ["Fission and fusion may release nuclear energy", "Only fission changes nuclei", "Fusion never releases energy", "Fission is a chemical reaction"], "answer": 0, "hint": "كل من الانشطار والاندماج قد يحرران طاقة نووية هائلة."}, {"week": 11, "type": "tf", "q": "Fission splits a heavy nucleus into smaller fragments.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 11, "type": "tf", "q": "Fusion combines light nuclei into heavier products.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 11, "type": "tf", "q": "A fission chain reaction can be sustained by emitted neutrons.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 11, "type": "tf", "q": "A moderator increases the energy of neutrons in a thermal reactor.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، المهدئ يبطئ النيوترونات ويقلل طاقتها."}, {"week": 11, "type": "tf", "q": "Control rods can absorb neutrons to regulate a chain reaction.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 11, "type": "tf", "q": "An uncontrolled chain reaction is always required for a working reactor.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، المفاعلات العاملة تتطلب تفاعلاً متسلسلاً مضبوطاً (Controlled)."}, {"week": 11, "type": "tf", "q": "The Sun produces energy through nuclear fusion.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 11, "type": "tf", "q": "Fission and fusion are purely chemical reactions.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، هي تفاعلات نووية وليست كيميائية."}, {"week": 11, "type": "tf", "q": "Fission products are always nonradioactive.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، نواتج الانشطار عادة ما تكون مشعة جداً."}, {"week": 11, "type": "tf", "q": "Nuclear reactors can be used to produce medical radionuclides.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 12, "type": "mcq", "q": "What is a neutron's electric charge?", "options": ["+1", "-1", "0", "+2"], "answer": 2, "hint": "النيوترون متعادل كهربائياً وشحنته صفر."}, {"week": 12, "type": "mcq", "q": "Which process often reduces fast neutron energy?", "options": ["Elastic scattering", "Photoelectric effect", "Bremsstrahlung only", "Pair production"], "answer": 0, "hint": "التصادم المرن (Elastic scattering) يبطئ النيوترونات السريعة."}, {"week": 12, "type": "mcq", "q": "Which material is effective for fast-neutron moderation?", "options": ["Polyethylene", "Vacuum", "Pure lead only", "Airless space"], "answer": 0, "hint": "البولي إيثيلين غني بالهيدروجين لذا هو ممتاز لتهدئة النيوترونات."}, {"week": 12, "type": "mcq", "q": "Why does hydrogen work as a moderator?", "options": ["Mass is close to neutron mass", "It has high Z", "It emits only gamma rays", "It has no nucleus"], "answer": 0, "hint": "تقارب كتلة البروتون (الهيدروجين) مع كتلة النيوترون يجعل نقل الطاقة بالتصادم أعظم ما يمكن."}, {"week": 12, "type": "mcq", "q": "What is neutron capture?", "options": ["Neutron absorption by a nucleus", "Electron leaving an atom", "Photon scattering", "Nuclear fusion only"], "answer": 0, "hint": "أسر النيوترون هو امتصاصه من قبل النواة."}, {"week": 12, "type": "mcq", "q": "What can inelastic scattering produce?", "options": ["Nuclear excitation", "Zero energy transfer always", "Positron only", "No nucleus changes"], "answer": 0, "hint": "التشتت غير المرن يثير النواة المستهدفة."}, {"week": 12, "type": "mcq", "q": "Which neutron group has relatively low kinetic energy?", "options": ["Thermal neutrons", "Fast neutrons", "High-energy cosmic neutrons", "Relativistic neutrons"], "answer": 0, "hint": "النيوترونات الحرارية (Thermal) تمتلك طاقة حركية منخفضة."}, {"week": 12, "type": "mcq", "q": "Which is a concern around some high-energy linacs?", "options": ["Photoneutrons", "Only ultrasound", "Only visible light", "Only magnetic fields"], "answer": 0, "hint": "المعجلات الخطية عالية الطاقة قد تنتج نيوترونات ضوئية (Photoneutrons)."}, {"week": 12, "type": "mcq", "q": "Which can be a neutron capture-product photon?", "options": ["Gamma ray", "Optical photon only", "Radio wave only", "Infrared only"], "answer": 0, "hint": "أسر النيوترون غالباً ما يتبعه انبعاث أشعة غاما."}, {"week": 12, "type": "mcq", "q": "What is the purpose of neutron shielding?", "options": ["Reduce neutron exposure", "Increase chain reactions", "Raise neutron velocity", "Remove all protons"], "answer": 0, "hint": "الهدف من درع النيوترونات هو تقليل التعرض للنيوترونات."}, {"week": 12, "type": "tf", "q": "A free neutron has no electric charge.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 12, "type": "tf", "q": "Fast neutrons can slow down by elastic collisions.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 12, "type": "tf", "q": "Hydrogen is effective for slowing neutrons because its mass is close to a neutron's.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 12, "type": "tf", "q": "Inelastic neutron scattering cannot excite a target nucleus.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، التشتت غير المرن يسبب إثارة للنواة."}, {"week": 12, "type": "tf", "q": "Moderation generally lowers neutron kinetic energy.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 12, "type": "tf", "q": "Neutron capture may be followed by gamma emission.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 12, "type": "tf", "q": "Lead always slows fast neutrons more effectively than hydrogenous materials.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، المواد الغنية بالهيدروجين أفضل بكثير من الرصاص في إبطاء النيوترونات."}, {"week": 12, "type": "tf", "q": "Neutrons are directly ionizing because they have charge +1.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، النيوترونات غير مشحونة (0) وهي مؤيِّنة بشكل غير مباشر."}, {"week": 12, "type": "tf", "q": "Neutron detectors may use nuclear conversion reactions.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 12, "type": "tf", "q": "All medical electron linacs produce significant photoneutrons regardless of beam energy.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، إنتاج النيوترونات الضوئية يحدث فقط فوق عتبة طاقة عالية."}, {"week": 13, "type": "mcq", "q": "Which is a gas-filled radiation detector?", "options": ["GM tube", "CT scanner couch", "Magnetic coil only", "Optical microscope"], "answer": 0, "hint": "عداد كايكر-مولر (GM tube) من الكواشف الغازية."}, {"week": 13, "type": "mcq", "q": "Which detector produces flashes of light?", "options": ["Scintillation detector", "Film badge only", "Vacuum flask", "Ion chamber only"], "answer": 0, "hint": "الكاشف الوميضي (Scintillation) يحول طاقة الإشعاع إلى ومضات ضوئية."}, {"week": 13, "type": "mcq", "q": "Which detector commonly uses electron-hole pairs in a solid?", "options": ["Semiconductor", "GM tube", "Liquid scintillator only", "Cloud chamber only"], "answer": 0, "hint": "كواشف أشباه الموصلات تولد أزواج (إلكترون-فجوة) في المادة الصلبة."}, {"week": 13, "type": "mcq", "q": "What is dead time?", "options": ["Time after a pulse when events may be missed", "Half-life", "Patient waiting time", "Scintillation decay always"], "answer": 0, "hint": "الزمن الميت هو الفترة بعد كل نبضة التي قد يفوت فيها الكاشف تسجيل أحداث جديدة."}, {"week": 13, "type": "mcq", "q": "What is intrinsic efficiency?", "options": ["Counts / particles reaching detector", "Counts / particles emitted at source", "Dose / area", "Photons / mass"], "answer": 0, "hint": "الكفاءة الذاتية = العدّات المسجلة ÷ الجسيمات الواصلة للكاشف."}, {"week": 13, "type": "mcq", "q": "What is absolute efficiency?", "options": ["Counts / particles emitted at source", "Counts / particles incident on detector", "Energy / particle", "Time / volume"], "answer": 0, "hint": "الكفاءة المطلقة = العدّات المسجلة ÷ الجسيمات المنبعثة من المصدر (تشمل الهندسة)."}, {"week": 13, "type": "mcq", "q": "What does detector energy resolution indicate?", "options": ["Ability to distinguish energies", "Number of nuclear protons", "Mass defect", "Shielding thickness only"], "answer": 0, "hint": "دقة الطاقة تعبر عن قدرة الكاشف على التمييز بين طاقات متقاربة."}, {"week": 13, "type": "mcq", "q": "Which instrument detects gamma photons for SPECT?", "options": ["Gamma camera", "Thermometer", "Oscilloscope only", "Spirometer"], "answer": 0, "hint": "كاميرا غاما تُستخدم لكشف فوتونات غاما في SPECT."}, {"week": 13, "type": "mcq", "q": "Which accelerator can produce many PET radionuclides?", "options": ["Cyclotron", "Microscope", "GM counter", "Gamma camera"], "answer": 0, "hint": "السيكلوترون يُستخدم لإنتاج العديد من النظائر المشعة الخاصة بـ PET."}, {"week": 13, "type": "mcq", "q": "Which accelerator uses an approximately straight acceleration path?", "options": ["Linear accelerator", "Cyclotron only", "Magnetic bottle only", "NaI crystal"], "answer": 0, "hint": "المعجل الخطي (Linac) يسرّع الجسيمات في مسار مستقيم تقريباً."}, {"week": 13, "type": "tf", "q": "A Geiger-Müller counter is a type of gas-filled detector.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 13, "type": "tf", "q": "A scintillation detector converts deposited energy into light.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 13, "type": "tf", "q": "A semiconductor detector uses charge carriers produced in a solid.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 13, "type": "tf", "q": "Dead time can cause a detector to miss some counts.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 13, "type": "tf", "q": "Intrinsic detector efficiency refers to detected counts divided by particles emitted by the source.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، هذا تعريف الكفاءة المطلقة؛ الكفاءة الذاتية تقسم على الجسيمات الواصلة للكاشف."}, {"week": 13, "type": "tf", "q": "Absolute efficiency includes geometry between source and detector.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 13, "type": "tf", "q": "Energy resolution describes the ability to distinguish nearby energies.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 13, "type": "tf", "q": "A gamma camera is based only on ultrasound waves.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، تعتمد على كشف أشعة غاما وليس الموجات فوق الصوتية."}, {"week": 13, "type": "tf", "q": "A cyclotron accelerates charged particles using electric fields and a magnetic field.", "options": ["True", "False"], "answer": 0, "hint": "صحيح."}, {"week": 13, "type": "tf", "q": "A linear accelerator accelerates particles only in closed circular orbits.", "options": ["True", "False"], "answer": 1, "hint": "خطأ، المسار الدائري يخص السيكلوترون وليس المعجل الخطي."}];
+
+    // State
+    let selectedWeeks = [];
+    let selectedLabel = "";
+    let selectedType = "mcq"; // 'mcq' | 'tf' | 'both'
+    let selectedOrder = "seq"; // 'seq' | 'shuffle'
+
+    let currentPool = [];
+    let currentIndex = 0;
+    let userAnswers = []; // { q, chosenIndex, isCorrect, timedOut }
+    let timerInterval = null;
+    let timeLeft = 40;
+    let questionLocked = false;
+    const PER_Q_TIME = 40;
+
+    // Init grids
+    function initHome() {
+      const lGrid = document.getElementById("lectures-grid");
+      lGrid.innerHTML = "";
+      WEEKS_META.forEach(w => {
+        const mcqC = QUESTIONS.filter(q => q.week === w.id && q.type === "mcq").length;
+        const tfC = QUESTIONS.filter(q => q.week === w.id && q.type === "tf").length;
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="title">${w.label}</span><span class="sub">${w.hasTF ? `MCQ (${mcqC}) • T/F (${tfC})` : `MCQ فقط (${mcqC})`}</span>`;
+        btn.onclick = () => openSettings([w.id], `${w.label} — ${w.title}`);
+        lGrid.appendChild(btn);
+      });
+
+      const bGrid = document.getElementById("bundles-grid");
+      bGrid.innerHTML = "";
+      BUNDLES.forEach(b => {
+        const total = QUESTIONS.filter(q => b.weeks.includes(q.week)).length;
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="title">${b.label}</span><span class="sub">المجموع: ${total} سؤال</span>`;
+        btn.onclick = () => openSettings(b.weeks, b.label);
+        bGrid.appendChild(btn);
+      });
+    }
+
+    function goScreen(n) {
+      stopTimer();
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`screen-${i}`).classList.toggle("hidden", i !== n);
+      }
+      const dots = document.getElementById("step-indicator");
+      if (n <= 3) {
+        dots.classList.remove("hidden");
+        for (let i = 1; i <= 3; i++) {
+          document.getElementById(`dot-${i}`).classList.toggle("active", i === n);
+        }
+      } else {
+        dots.classList.add("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSettings(weeks, label) {
+      selectedWeeks = weeks;
+      selectedLabel = label;
+      document.getElementById("selected-label").textContent = label;
+
+      const mcqC = QUESTIONS.filter(q => weeks.includes(q.week) && q.type === "mcq").length;
+      const tfC = QUESTIONS.filter(q => weeks.includes(q.week) && q.type === "tf").length;
+
+      document.getElementById("mcq-count-sub").textContent = `${mcqC} سؤال`;
+      document.getElementById("tf-count-sub").textContent = tfC > 0 ? `${tfC} سؤال` : "غير متوفر";
+      document.getElementById("both-count-sub").textContent = `${mcqC + tfC} سؤال`;
+
+      const tfBtn = document.querySelector('[data-type="tf"]');
+      const bothBtn = document.querySelector('[data-type="both"]');
+      if (tfC === 0) {
+        tfBtn.style.opacity = "0.45";
+        tfBtn.disabled = true;
+        bothBtn.style.opacity = "0.45";
+        bothBtn.disabled = true;
+        selectType("mcq");
+      } else {
+        tfBtn.style.opacity = "1";
+        tfBtn.disabled = false;
+        bothBtn.style.opacity = "1";
+        bothBtn.disabled = false;
+        selectType("mcq");
+      }
+
+      goScreen(2);
+    }
+
+    function selectType(type) {
+      selectedType = type;
+      document.querySelectorAll("#type-options .choice-btn").forEach(b => {
+        b.classList.toggle("selected", b.dataset.type === type);
+      });
+    }
+
+    function selectOrder(order) {
+      selectedOrder = order;
+      document.querySelectorAll("#order-options .choice-btn").forEach(b => {
+        b.classList.toggle("selected", b.dataset.order === order);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestionInstance(q, doShuffleOptions) {
+      if (q.type === "mcq" && doShuffleOptions) {
+        const indexed = q.options.map((text, idx) => ({ text, isAns: idx === q.answer }));
+        const shuffled = shuffleArray(indexed);
+        return {
+          ...q,
+          options: shuffled.map(x => x.text),
+          answer: shuffled.findIndex(x => x.isAns)
+        };
+      }
+      return { ...q, options: q.options.slice() };
+    }
+
+    function startQuiz() {
+      let raw = QUESTIONS.filter(q => selectedWeeks.includes(q.week));
+      if (selectedType === "mcq") raw = raw.filter(q => q.type === "mcq");
+      else if (selectedType === "tf") raw = raw.filter(q => q.type === "tf");
+
+      const doShuffle = selectedOrder === "shuffle";
+      if (doShuffle) raw = shuffleArray(raw);
+
+      currentPool = raw.map(q => buildQuestionInstance(q, doShuffle));
+      currentIndex = 0;
+      userAnswers = [];
+      goScreen(3);
+      renderQuestion();
+    }
+
+    function startQuizFromList(list) {
+      currentPool = list.map(q => buildQuestionInstance(q, selectedOrder === "shuffle"));
+      currentIndex = 0;
+      userAnswers = [];
+      goScreen(3);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      questionLocked = false;
+      const q = currentPool[currentIndex];
+      const total = currentPool.length;
+
+      document.getElementById("q-counter").textContent = `سؤال ${currentIndex + 1} من ${total}`;
+      document.getElementById("progress-fill").style.width = `${((currentIndex) / total) * 100}%`;
+      document.getElementById("q-week-badge").textContent = `المحاضرة ${q.week}`;
+      document.getElementById("q-type-badge").textContent = q.type === "mcq" ? "MCQ" : "True / False";
+      document.getElementById("q-text").textContent = q.q;
+
+      const note = document.getElementById("status-note");
+      note.className = "status-note";
+      note.textContent = "";
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = (currentIndex + 1 === total) ? "عرض النتيجة النهائية ←" : "السؤال التالي ←";
+
+      const optsDiv = document.getElementById("q-options");
+      optsDiv.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        const badge = q.type === "mcq" ? letters[idx] : (idx === 0 ? "T" : "F");
+        btn.innerHTML = `<span class="opt-letter">${badge}</span><span>${optText}</span>`;
+        btn.onclick = () => chooseAnswer(idx, btn);
+        optsDiv.appendChild(btn);
+      });
+
+      // Start 40s per-question timer
+      timeLeft = PER_Q_TIME;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const val = document.getElementById("timer-val");
+      const pill = document.getElementById("timer-pill");
+      val.textContent = timeLeft;
+      pill.classList.remove("warning", "danger");
+      if (timeLeft <= 10) pill.classList.add("danger");
+      else if (timeLeft <= 20) pill.classList.add("warning");
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function lockOptions() {
+      questionLocked = true;
+      document.querySelectorAll("#q-options .opt-btn").forEach(b => b.disabled = true);
+    }
+
+    function chooseAnswer(idx, btnEl) {
+      if (questionLocked) return;
+      stopTimer();
+      lockOptions();
+
+      const q = currentPool[currentIndex];
+      const isCorrect = idx === q.answer;
+      userAnswers.push({ q, chosenIndex: idx, isCorrect, timedOut: false });
+
+      const note = document.getElementById("status-note");
+      if (isCorrect) {
+        btnEl.classList.add("is-correct");
+        note.className = "status-note ok";
+        note.textContent = "إجابة صحيحة! أحسنت 🎉";
+        launchConfetti();
+      } else {
+        btnEl.classList.add("is-wrong");
+        btnEl.classList.add("shake");
+        note.className = "status-note err";
+        note.textContent = "إجابة خاطئة! تم قفل السؤال (ستجد التوضيح بالنهاية).";
+      }
+
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+
+    function handleTimeout() {
+      if (questionLocked) return;
+      lockOptions();
+      const q = currentPool[currentIndex];
+      userAnswers.push({ q, chosenIndex: -1, isCorrect: false, timedOut: true });
+
+      const note = document.getElementById("status-note");
+      note.className = "status-note err";
+      note.textContent = "انتهى الوقت (40 ثانية)! تم احتساب السؤال خطأ.";
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex + 1 < currentPool.length) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function confirmQuit() {
+      if (confirm("هل تريد إنهاء الكويز والعودة لاختيار المحاضرات؟")) {
+        goScreen(1);
+      }
+    }
+
+    function showResults() {
+      stopTimer();
+      goScreen(4);
+
+      const total = userAnswers.length;
+      const correctCount = userAnswers.filter(a => a.isCorrect).length;
+      const wrongList = userAnswers.filter(a => !a.isCorrect);
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById("res-pct").textContent = `${pct}%`;
+      document.getElementById("res-frac").textContent = `${correctCount} من ${total}`;
+      document.getElementById("res-title").textContent = pct >= 85 ? "ممتاز جداً! أداء رائع 🌟" : pct >= 60 ? "جيد جداً! تقدر توصل للأعلى 👍" : "تحتاج مراجعة بسيطة، بالتوفيق 💪";
+      document.getElementById("res-sub").textContent = `أجبت بشكل صحيح على ${correctCount} سؤال، وأخطأت في ${wrongList.length} سؤال.`;
+
+      const circle = document.getElementById("score-circle");
+      if (pct >= 75) {
+        circle.style.borderColor = "var(--success)";
+        circle.style.color = "var(--success)";
+        circle.style.background = "var(--success-bg)";
+        launchConfetti();
+      } else if (pct >= 50) {
+        circle.style.borderColor = "var(--warning)";
+        circle.style.color = "var(--warning)";
+        circle.style.background = "var(--warning-bg)";
+      } else {
+        circle.style.borderColor = "var(--danger)";
+        circle.style.color = "var(--danger)";
+        circle.style.background = "var(--danger-bg)";
+      }
+
+      const retryBtn = document.getElementById("retry-wrong-btn");
+      const wListEl = document.getElementById("wrong-list");
+      wListEl.innerHTML = "";
+
+      if (wrongList.length === 0) {
+        retryBtn.classList.add("hidden");
+        wListEl.innerHTML = `<div class="empty-msg">ما شاء الله! ما عندك أي خطأ، جاوبت كل الأسئلة صح 🎉</div>`;
+      } else {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `إعادة الأسئلة الخاطئة فقط (${wrongList.length})`;
+
+        wrongList.forEach((item, i) => {
+          const div = document.createElement("div");
+          div.className = "wrong-item";
+          const yourAns = item.timedOut ? "لم تُجب (انتهى الوقت)" : item.q.options[item.chosenIndex];
+          const rightAns = item.q.options[item.q.answer];
+          div.innerHTML = `
+            <div class="wq">${i + 1}. [Week ${item.q.week}] ${item.q.q}</div>
+            <div class="wans yours">✖ Your answer: ${yourAns}</div>
+            <div class="wans right">✔ Correct answer: ${rightAns}</div>
+            <div class="hint-box">💡 <strong>توضيح (Hint):</strong> ${item.q.hint}</div>
+          `;
+          wListEl.appendChild(div);
+        });
+      }
+    }
+
+    function retryWrongOnly() {
+      const wrongQs = userAnswers.filter(a => !a.isCorrect).map(a => a.q);
+      if (wrongQs.length > 0) startQuizFromList(wrongQs);
+    }
+
+    function restartSameQuiz() {
+      startQuiz();
+    }
+
+    // Confetti Effect (Telegram-style burst from left & right)
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ["#4f46e5", "#16a34a", "#f59e0b", "#ec4899", "#06b6d4", "#ef4444"];
+      const count = 45;
+      for (let i = 0; i < count; i++) {
+        // Left side
+        particles.push({
+          x: 0,
+          y: canvas.height * 0.55,
+          vx: 5 + Math.random() * 10,
+          vy: -(6 + Math.random() * 10),
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+        // Right side
+        particles.push({
+          x: canvas.width,
+          y: canvas.height * 0.55,
+          vx: -(5 + Math.random() * 10),
+          vy: -(6 + Math.random() * 10),
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35; // gravity
+        p.rot += p.vrot;
+        p.life -= 0.015;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      });
+      particles = particles.filter(p => p.life > 0 && p.y < canvas.height + 30);
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    initHome();
+  </script>
+</body>
+</html>
